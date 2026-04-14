@@ -1,0 +1,7 @@
+{
+    "dingtalk_webhook": "",
+    "feishu_webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK_KEY",
+    "email_recipient": "",
+    "alert_threshold": 40,
+    "silence_minutes": 30
+}

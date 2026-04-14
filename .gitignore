@@ -1,0 +1,53 @@
+# Binaries and compiled files
+*.pyc
+__pycache__/
+
+# Sensitive files
+.env
+auth.json
+auth.lock
+*.key
+*.pem
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+tmp/
+tmp-*/
+.omx/
+
+# Session and cache
+sessions/
+cache/
+checkpoints/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test outputs
+test-output/
+.pytest_cache/
+
+# Config with secrets (keep templates)
+config.yaml
+!config/*.example
+
+# Local state
+*.pid
+*.json.lock
+gateway_state.json
+feishu_seen_message_ids.json

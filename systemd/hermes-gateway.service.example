@@ -1,0 +1,25 @@
+[Unit]
+Description=Hermes Agent Gateway - Messaging Platform Integration
+After=network.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+# 启动前清理残留 tmux 会话（解决竞态条件）
+ExecStartPre=/home/YOUR_USER/.hermes/bin/hermes-mesh-cleanup.sh --force
+ExecStart=/home/YOUR_USER/.hermes/hermes-agent/venv/bin/python -m hermes_cli.main gateway run --replace
+WorkingDirectory=/home/YOUR_USER/.hermes/hermes-agent
+Environment="PATH=/home/YOUR_USER/.hermes/hermes-agent/venv/bin:/usr/bin:/home/YOUR_USER/.local/bin:/home/YOUR_USER/.cargo/bin"
+Environment="VIRTUAL_ENV=/home/YOUR_USER/.hermes/hermes-agent/venv"
+Environment="HERMES_HOME=/home/YOUR_USER/.hermes"
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

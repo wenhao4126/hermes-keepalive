@@ -1,0 +1,62 @@
+# ============================================
+# tmux 基础配置文件
+# ============================================
+
+# ----- 1. 修改前缀键（默认 Ctrl+b 太远，改成 Ctrl+a）-----
+unbind C-b
+unbind C-[
+set -g prefix C-a
+bind C-a send-prefix
+# ----- 2. 鼠标支持（可以用鼠标点击切换 pane、拖拽调整大小）-----
+set -g mouse on
+
+# ----- 3. 窗口/Pane 编号从 1 开始（而不是 0）-----
+set -g base-index 1
+setw -g pane-base-index 1
+
+# ----- 4. 增大历史回滚缓冲区（默认 2000，改成 10000）-----
+set -g history-limit 10000
+
+# ----- 5. 更直观的分屏快捷键（竖屏 | 横屏 -）-----
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+
+# ----- 6. 重新加载配置文件的快捷键（prefix + r）-----
+bind r source-file ~/.config/tmux/tmux.conf \; display "Config reloaded!"
+
+# ----- 7. 状态栏美化-----
+set -g status-bg colour235   # 深灰背景
+set -g status-fg white       # 白色文字
+set -g status-left "#[fg=green]#S#[default] "
+set -g status-right "#[fg=yellow]%Y-%m-%d %H:%M#[default]"
+
+# ----- 8. 当前 pane 边框高亮-----
+set -g pane-active-border-style fg=cyan
+set -g pane-border-style fg=colour240
+
+# ----- 9. 启用 256 色支持-----
+set -g default-terminal "tmux-256color"
+# ============================================
+# TPM 插件管理
+# ============================================
+
+# 插件列表
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-sensible'
+set -g @plugin 'tmux-plugins/tmux-yank'          # 系统剪贴板支持
+set -g @plugin 'tmux-plugins/tmux-resurrect'     # 会话保存/恢复
+set -g @plugin 'tmux-plugins/tmux-continuum'     # 自动保存会话
+
+# 主题（可选，以 kanagawa 为例）
+set -g @plugin 'Nybkox/tmux-kanagawa'
+
+# Continuum 自动保存配置
+set -g @continuum-save-interval '30'
+set -g @continuum-restore 'on'
+
+# Resurrect 恢复细节
+set -g @resurrect-capture-pane-contents 'on'
+set -g @resurrect-processes 'vim nvim ssh "~rails server" "~node" "~npm" "~python"'
+
+# TPM 初始化（必须放在文件最后）
+run -b '~/.tmux/plugins/tpm/tpm'
